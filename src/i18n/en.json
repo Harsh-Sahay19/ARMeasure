@@ -1,0 +1,54 @@
+{
+  "onboarding": {
+    "slide1_title": "Point. Tap. Done.",
+    "slide1_body": "Measure anything in seconds using your camera.",
+    "slide2_title": "Camera access needed",
+    "slide2_body": "We never store your photos. Camera is only used live.",
+    "slide2_allow": "Allow camera",
+    "slide2_skip": "Not now",
+    "slide3_title": "Pick your units",
+    "slide3_cm": "cm / m",
+    "slide3_in": "in / ft",
+    "slide3_auto": "Auto-detected from your phone · change anytime",
+    "start": "Start measuring",
+    "next": "Next"
+  },
+  "camera": {
+    "move_phone": "Move phone slowly over surface",
+    "ready": "Tap anywhere to start",
+    "tap_end": "Now tap the end point",
+    "good": "Good",
+    "fair": "Fair",
+    "low": "Low",
+    "good_hint": "Reliable for furniture and rooms",
+    "fair_hint": "OK for rough estimates",
+    "low_hint": "Not reliable — try again in better light",
+    "low_light": "Low light — move to brighter area",
+    "tracking_lost": "Something went wrong — move phone slowly",
+    "retry": "Try again",
+    "last_value": "Use last result"
+  },
+  "result": {
+    "saved": "Saved on your phone",
+    "add_name": "Add name",
+    "ok": "OK",
+    "measure_again": "Measure again"
+  },
+  "history": {
+    "title": "Saved measurements",
+    "search": "Search...",
+    "no_name": "No name",
+    "share_csv": "Share as spreadsheet",
+    "empty": "No measurements yet",
+    "empty_sub": "Go measure something!"
+  },
+  "settings": {
+    "title": "Settings",
+    "units": "Units",
+    "units_sub": "cm / m  or  in / ft",
+    "haptics": "Phone vibration",
+    "haptics_sub": "Vibrate on tap and events",
+    "language": "Language",
+    "stored_local": "All data stored on your phone only"
+  }
+}

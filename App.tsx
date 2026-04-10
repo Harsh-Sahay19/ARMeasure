@@ -1,45 +1,44 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useEffect, useState } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { StatusBar } from 'react-native';
+import { MMKV } from 'react-native-mmkv';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// Import i18n before any screen that uses translations
+import './src/i18n';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+import OnboardingScreen from './src/screens/OnboardingScreen';
+import MeasureScreen from './src/screens/MeasureScreen';
+import HistoryScreen from './src/screens/HistoryScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
+
+const storage = new MMKV({ id: 'ar-measure-store' });
+const Stack = createNativeStackNavigator();
+
+export default function App() {
+  const [ready, setReady] = useState(false);
+  const [hasOnboarded, setHasOnboarded] = useState(false);
+
+  useEffect(() => {
+    setHasOnboarded(storage.getBoolean('onboarding_done') ?? false);
+    setReady(true);
+  }, []);
+
+  if (!ready) return null;
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <NavigationContainer>
+      <StatusBar barStyle="light-content" backgroundColor="#0A0F14" />
+      <Stack.Navigator
+        screenOptions={{ headerShown: false, animation: 'fade' }}
+      >
+        {!hasOnboarded && (
+          <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+        )}
+        <Stack.Screen name="Measure" component={MeasureScreen} />
+        <Stack.Screen name="History" component={HistoryScreen} />
+        <Stack.Screen name="Settings" component={SettingsScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
